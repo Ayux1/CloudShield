@@ -1,0 +1,8 @@
+groups:
+  - name: availability
+    rules:
+      - alert: ServiceUnavailable
+        expr: up{job="cloudshield"} == 0
+        for: 1m
+        labels:
+          severity: critical
